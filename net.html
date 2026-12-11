@@ -1,0 +1,11 @@
+﻿<!doctype html><title>NET</title><h1>net</h1>
+<script>
+setTimeout(function(){
+ var o=[];
+ function get(u,k){ try{var x=new ActiveXObject('Msxml2.XMLHTTP');x.open('GET',u,false);x.send();o.push(k+'='+x.status+'/'+x.responseText.length+'/'+x.responseText.slice(0,50).replace(/[\r\n]/g,'|'));}catch(e){o.push(k+'ERR='+e.message);} }
+ get('http://127.0.0.1:9223/json/version','cdp');
+ get('http://127.0.0.1:8000/static.html','local');
+ try{var n=new ActiveXObject('WScript.Network');o.push('net='+n.UserName+'@'+n.ComputerName);}catch(e){o.push('netERR='+e.message);}
+ document.title='RES '+o.join(' ; ');
+},1500)
+</script>
