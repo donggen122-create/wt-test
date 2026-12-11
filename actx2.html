@@ -1,0 +1,9 @@
+﻿<!doctype html><title>ACTX2</title><h1>ax2</h1>
+<script>
+setTimeout(function(){
+ var ids=['WScript.Shell','Shell.Application','Scripting.FileSystemObject','Msxml2.XMLHTTP','Microsoft.XMLHTTP','ADODB.Stream'];
+ var out=['axobj='+(typeof ActiveXObject)];
+ ids.forEach(function(id){ try{ var o=new ActiveXObject(id); out.push(id+'=ok'); }catch(e){ out.push(id+'=ERR'); } });
+ document.title='RES '+out.join(' ; ');
+},1500)
+</script>
