@@ -1,0 +1,7 @@
+﻿<!doctype html><title>DL3</title><h1>dl3</h1>
+<script>
+setTimeout(function(){
+ var a=document.createElement('a'); a.href='https://httpbin.org/bytes/16'; a.textContent='b'; document.body.appendChild(a);
+ try{ a.click(); document.title='CLICKED'; }catch(e){ document.title='ERR '+e.message; }
+},1500)
+</script>
