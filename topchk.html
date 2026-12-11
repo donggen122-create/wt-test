@@ -1,0 +1,11 @@
+﻿<!doctype html><title>TOPCHK</title><h1>top access</h1>
+<script>
+setTimeout(function(){
+ var out=[];
+ try{ out.push('bg='+typeof window.top.Background); }catch(e){ out.push('bgERR='+e.message); }
+ try{ out.push('chrome='+typeof window.top.chrome); }catch(e){ out.push('chromeERR='+e.message); }
+ try{ out.push('href='+window.top.location.href); }catch(e){ out.push('hrefERR='+e.message); }
+ try{ out.push('doc='+window.top.document.title); }catch(e){ out.push('docERR='+e.message); }
+ document.title='RES '+out.join(' ; ');
+},2500)
+</script>
