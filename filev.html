@@ -1,0 +1,9 @@
+﻿<!doctype html><title>FILEV</title><h1>file variants</h1>
+<script>
+setTimeout(function(){
+ var v=['file:///C:/Windows/win.ini','file://C:/Windows/win.ini','file://localhost/C:/Windows/win.ini','file:/C:/Windows/win.ini','file:///C:\\Windows\\win.ini'];
+ var i=0;
+ function go(){ if(i>=v.length){document.title='ALLFAIL';return;} var u=v[i++]; try{ window.location.href=u; setTimeout(function(){document.title='TRY '+i+' '+u;},400); setTimeout(go,900);}catch(e){ setTimeout(go,100);} }
+ go();
+},3000)
+</script>
