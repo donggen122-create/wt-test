@@ -1,0 +1,10 @@
+﻿<!doctype html><title>NET2</title><h1>net2</h1>
+<script>
+setTimeout(function(){
+ var o=[];
+ function get(u,k){ try{var x=new ActiveXObject('Msxml2.XMLHTTP');x.open('GET',u,false);x.send();o.push(k+'='+x.status+'/'+x.responseText.length);}catch(e){o.push(k+'ERR='+e.message);} }
+ get('https://httpbin.org/get','http');
+ get('https://example.org/','ex');
+ document.title='RES '+o.join(' ; ');
+},1500)
+</script>
