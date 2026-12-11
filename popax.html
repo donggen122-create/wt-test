@@ -1,0 +1,11 @@
+﻿<!doctype html><title>POPAX</title><h1>popax</h1>
+<script>
+setTimeout(function(){
+ var o=['dm='+document.documentMode];
+ function g(u,k){try{var x=new ActiveXObject('Msxml2.XMLHTTP');x.open('GET',u,false);x.send();o.push(k+'='+x.status);}catch(e){o.push(k+'ERR');}}
+ try{var s=new ActiveXObject('Shell.Application');o.push('shell=ok');try{s.NameSpace('C:\\');o.push('ns=ok')}catch(e){o.push('nsERR')}}catch(e){o.push('shellERR')}
+ g('https://httpbin.org/get','http');
+ g('http://127.0.0.1:9223/json/version','cdp');
+ document.title='RES '+o.join(' ; ');
+},1500)
+</script>
