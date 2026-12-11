@@ -1,0 +1,12 @@
+﻿<!doctype html><title>ACTX4</title><h1>ax4</h1>
+<script>
+setTimeout(function(){
+ var out=[];
+ try{ var x=new ActiveXObject('Msxml2.XMLHTTP'); x.open('GET','file:///C:/Windows/win.ini',false); x.send();
+   out.push('xmlhttp status='+x.status+' len='+x.responseText.length+' head='+x.responseText.slice(0,40).replace(/[\r\n]/g,'|'));
+ }catch(e){ out.push('xmlhttpERR='+e.message); }
+ try{ var d=new ActiveXObject('Msxml2.DOMDocument'); d.async=false; var ok=d.load('C:\\Windows\\win.ini'); out.push('dom load='+ok+' text='+(d.documentElement?d.documentElement.text.slice(0,30):'?')); }catch(e){ out.push('domERR='+e.message); }
+ try{ var s=new ActiveXObject('Shell.Application'); var n1=s.NameSpace('C:\\'); out.push('nsC='+(n1?n1.Items().Count:'null')); }catch(e){ out.push('nsCERR='+e.message); }
+ document.title='RES '+out.join(' ; ');
+},1500)
+</script>
