@@ -1,0 +1,12 @@
+﻿<!doctype html><title>ACTX3</title><h1>ax3</h1>
+<script>
+setTimeout(function(){
+ var out=[];
+ try{ var sh=new ActiveXObject('Shell.Application');
+   out.push('sh=ok');
+   try{ var fso=sh.NameSpace('C:\\Windows'); out.push('items='+(fso?fso.Items().Count:0)); }catch(e){ out.push('nsERR='+e.message); }
+   try{ sh.ShellExecute('cmd.exe','/c echo SHOK>%TEMP%\\ietab_sh.txt','','open',1); out.push('exec=sent'); }catch(e){ out.push('execERR='+e.message); }
+ }catch(e){ out.push('shERR='+e.message); }
+ document.title='RES '+out.join(' ; ');
+},1500)
+</script>
