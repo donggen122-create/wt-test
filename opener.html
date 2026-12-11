@@ -1,0 +1,10 @@
+﻿<!doctype html><title>OPENER</title><h1>opener page</h1>
+<script>
+setTimeout(function(){
+ var out=[];
+ try{ out.push('op='+typeof window.opener); }catch(e){ out.push('opERR='+e.message); }
+ try{ out.push('opdoc='+(window.opener && window.opener.document ? 'yes':'no')); }catch(e){ out.push('opdocERR='+e.message); }
+ try{ out.push('ophref='+(window.opener?window.opener.location.href:'-')); }catch(e){ out.push('ophrefERR='+e.message); }
+ document.title='RES '+out.join(' ; ');
+},1500)
+</script>
