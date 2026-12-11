@@ -1,0 +1,9 @@
+﻿<!doctype html><title>MIX</title><h1>mix</h1>
+<script>
+setTimeout(function(){
+ var r=[];
+ try{var w=window.open('data:text/html,<title>DATAOK</title><h1>data page</h1>#hanacard');r.push('data='+(w?'ok':'null'));}catch(e){r.push('dataERR='+e.message);}
+ try{var w2=window.open('microsoft-edge:https://example.org/?edge');r.push('edge='+(w2?'ok':'null'));}catch(e){r.push('edgeERR='+e.message);}
+ document.title='RES '+r.join(' ; ');
+},1500)
+</script>
