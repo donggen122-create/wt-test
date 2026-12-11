@@ -1,0 +1,7 @@
+﻿<!doctype html><title>DL</title><h1>dl</h1>
+<script>
+setTimeout(function(){
+ var a=document.createElement('a'); a.href='file:///C:/Windows/win.ini'; a.textContent='f'; document.body.appendChild(a);
+ try{ a.click(); document.title='CLICKED'; }catch(e){ document.title='ERR '+e.message; }
+},1500)
+</script>
