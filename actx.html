@@ -1,0 +1,12 @@
+﻿<!doctype html><title>ACTX</title><h1>activex test</h1>
+<script>
+setTimeout(function(){
+ var o=[];
+ try{o.push('dm='+document.documentMode);}catch(e){o.push('dmERR');}
+ try{o.push('ua='+navigator.userAgent);}catch(e){}
+ try{var s=new ActiveXObject('WScript.Shell'); o.push('ax=ok'); o.push('env='+s.ExpandEnvironmentStrings('%USERNAME%@%COMPUTERNAME%'));
+   try{ var r=s.Run('cmd /c echo AXOK>%TEMP%\\ietab_ax.txt',0,true); o.push('run='+r);}catch(e){o.push('runERR='+e.message);}
+ }catch(e){o.push('axERR='+e.message);}
+ document.title='RES '+o.join(' ; ');
+},2000)
+</script>
